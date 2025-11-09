@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import com.example.codelabs.ui.atomic_design.screens.HomeScreen
 import com.example.codelabs.ui.theme.CodeLabsTheme
 
 class MainActivity : ComponentActivity() {
@@ -21,29 +22,8 @@ class MainActivity : ComponentActivity() {
         installSplashScreen()
         setContent {
             CodeLabsTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                HomeScreen()
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    CodeLabsTheme {
-        Greeting("Android")
     }
 }
